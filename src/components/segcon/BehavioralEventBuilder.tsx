@@ -115,15 +115,19 @@ const MappingDialog = ({
         <div className="flex items-center gap-2">
           <div className="flex items-center rounded-lg border border-border bg-background p-0.5">
             {(["web", "app"] as Platform[]).map((p) => (
-              <button
+              <Button
                 key={p}
+                type="button"
+                variant="ghost"
                 onClick={() => setPlatform(p)}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
-                  platform === p ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+                  platform === p
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                 }`}
               >
                 {platformMeta[p].icon} {platformMeta[p].label}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="relative flex-1">
@@ -210,18 +214,20 @@ const EventPicker = ({
         {/* Platform tabs — web and app catalogs are separate, never merged */}
         <div className="grid grid-cols-2 border-b border-border">
           {(["web", "app"] as Platform[]).map((p) => (
-            <button
+            <Button
               key={p}
+              type="button"
+              variant="ghost"
               onClick={() => setPlatform(p)}
               className={`flex items-center justify-center gap-1.5 py-2 text-[11px] font-medium transition-colors ${
                 platform === p
-                  ? "bg-primary/10 text-primary border-b-2 border-primary"
-                  : "text-muted-foreground hover:bg-muted/60"
+                  ? "rounded-none border-b-2 border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary"
+                  : "rounded-none border-b-2 border-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               }`}
             >
               {platformMeta[p].icon} {platformMeta[p].label} events
               <span className="text-[10px] opacity-70">({eventsFor(p).length})</span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -232,15 +238,19 @@ const EventPicker = ({
           </div>
           <div className="flex gap-1">
             {(["all", "standard", "brand"] as ScopeFilter[]).map((s) => (
-              <button
+              <Button
                 key={s}
+                type="button"
+                variant="ghost"
                 onClick={() => setScope(s)}
-                className={`px-2 py-0.5 rounded text-[10px] border capitalize transition-colors ${
-                  scope === s ? "bg-primary text-primary-foreground border-primary" : "bg-muted/60 text-muted-foreground border-border hover:bg-muted"
+                className={`h-auto min-h-6 rounded px-2 py-0.5 text-[10px] border capitalize transition-colors ${
+                  scope === s
+                    ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90 hover:text-primary-foreground"
+                    : "bg-muted/60 text-muted-foreground border-border hover:bg-accent hover:text-accent-foreground"
                 }`}
               >
                 {s === "brand" ? "Brand-specific" : s} ({counts[s]})
-              </button>
+              </Button>
             ))}
           </div>
           <p className="text-[10px] text-muted-foreground">
@@ -259,9 +269,11 @@ const EventPicker = ({
                   {items.map((e) => {
                     const twin = counterpartOf(e);
                     return (
-                      <button
+                      <Button
                         key={e.id}
-                        className="w-full flex items-start gap-2 px-2 py-1.5 rounded-md hover:bg-primary/10 text-left group transition-colors"
+                        type="button"
+                        variant="ghost"
+                        className="h-auto w-full items-start justify-start gap-2 whitespace-normal rounded-md px-2 py-1.5 text-left text-foreground hover:bg-muted/70 hover:text-foreground focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring group transition-colors"
                         onClick={() => { onSelect(e); setOpen(false); setQ(""); }}
                       >
                         <span className={`mt-0.5 h-5 w-5 rounded flex items-center justify-center border ${platformMeta[e.platform].cls}`}>
@@ -283,7 +295,7 @@ const EventPicker = ({
                           </span>
                         </span>
                         <Plus className="h-3 w-3 text-primary opacity-0 group-hover:opacity-100 flex-shrink-0 mt-1" />
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>
@@ -389,16 +401,20 @@ const BehavioralEventBuilder = ({
             {/* Catalog selector — Web and App are separate catalogs, not a merged scope */}
             <div className="flex items-center rounded-lg border border-border bg-background p-0.5">
               {(["web", "app"] as Platform[]).map((p) => (
-                <button
+                <Button
                   key={p}
+                  type="button"
+                  variant="ghost"
                   onClick={() => setPlatform(p)}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
-                    activePlatform === p ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"
+                    activePlatform === p
+                      ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   {platformMeta[p].icon}
                   {platformMeta[p].label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -472,17 +488,20 @@ const BehavioralEventBuilder = ({
                     <div className="flex-1 h-px bg-border" />
                     <div className="mx-3 flex gap-1">
                       {(["AND", "OR"] as Joiner[]).map((j) => (
-                        <button
+                        <Button
                           key={j}
+                          type="button"
+                          variant="ghost"
                           onClick={() => setJoiner(j)}
-                          className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
+                          aria-pressed={joiner === j}
+                          className={`h-auto min-w-12 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors ${
                             joiner === j
-                              ? j === "AND" ? "bg-blue-500 text-white" : "bg-teal-500 text-white"
-                              : "bg-muted text-muted-foreground hover:bg-muted/80"
+                              ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+                              : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                           }`}
                         >
                           {j}
-                        </button>
+                        </Button>
                       ))}
                     </div>
                     <div className="flex-1 h-px bg-border" />
@@ -510,7 +529,7 @@ const BehavioralEventBuilder = ({
                         mapped → {mappedTo}
                       </Badge>
                     )}
-                    <Button variant="ghost" size="icon" className="h-6 w-6 ml-auto text-muted-foreground hover:text-destructive" onClick={() => remove(c.id)}>
+                    <Button type="button" variant="ghost" size="icon" className="h-6 w-6 ml-auto text-muted-foreground hover:bg-destructive/10 hover:text-destructive" onClick={() => remove(c.id)}>
                       <Trash2 className="h-3 w-3" />
                     </Button>
                   </div>
@@ -526,7 +545,7 @@ const BehavioralEventBuilder = ({
                       {!conditions.some((x) => x.eventId === twin.id) && (
                         <Button
                           variant="outline" size="sm"
-                          className="h-6 gap-1 text-[10px] ml-auto border-emerald-300 bg-background hover:bg-emerald-100"
+                          className="h-6 gap-1 text-[10px] ml-auto border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground"
                           onClick={() => addCondition(twin)}
                         >
                           <Plus className="h-3 w-3" /> Add {platformMeta[twin.platform].label} condition
@@ -651,7 +670,7 @@ const BehavioralEventBuilder = ({
                                   </>
                                 )}
                               </div>
-                              <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:text-destructive" onClick={() => removeProp(c, p.id)}>
+                              <Button type="button" variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground hover:bg-destructive/10 hover:text-destructive" onClick={() => removeProp(c, p.id)}>
                                 <X className="h-3 w-3" />
                               </Button>
                             </div>
@@ -661,7 +680,7 @@ const BehavioralEventBuilder = ({
                     )}
 
                     {ev.properties.length > 0 ? (
-                      <Button variant="ghost" size="sm" className="h-7 gap-1 text-[11px] text-primary hover:text-primary" onClick={() => addProp(c)}>
+                      <Button type="button" variant="ghost" size="sm" className="h-7 gap-1 text-[11px] text-primary hover:bg-primary/10 hover:text-primary" onClick={() => addProp(c)}>
                         <SlidersHorizontal className="h-3 w-3" /> Add event property filter
                         <span className="text-muted-foreground font-normal">({ev.properties.length} fields in payload)</span>
                       </Button>
